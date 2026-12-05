@@ -50,3 +50,10 @@ Educational planning model, not tax or investment advice.
 
 - **Pay stub helper** (Pay tab, Tax set-aside card): enter one paycheck and choose weekly, every two weeks, twice a month, monthly, quarterly or yearly. It converts gross pay, withholding and retirement to yearly/monthly figures.
 - **Other income list** (Pay tab): weddings, funerals, conference talks, guest preaching, contracts and royalties. Each item can be one-time or recurring, with a start month and a payment count. Totals feed side income, and a per-period table shows the estimated-tax set-aside and due dates.
+
+## Hosting on Cloudflare Pages
+
+The site is plain static files, so Cloudflare Pages serves the repo as-is (no build command, output directory `/`).
+`_headers` adds the security headers GitHub Pages cannot (including `frame-ancestors 'none'`).
+`config.js` → `homeUrl` names the app's current address; any copy at another address (the old GitHub Pages one) shows a banner offering to carry that browser's saved numbers over (`move.js`, via the link's #fragment, AI keys excluded).
+The Supabase sign-in library is vendored in `vendor/` so no outside script runs on the page.

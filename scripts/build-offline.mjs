@@ -18,7 +18,7 @@ html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '<!--CSP
 
 // 2. Inline every script (libraries from /vendor, the app's own files, and an offline flag in place of config.js)
 const inline = src => {
-  if (/jsdelivr\.net\/.*supabase/.test(src)) return '';
+  if (/supabase\.js$/.test(src) || src === 'move.js') return '';
   if (src === 'config.js') return `window.APP_CONFIG = {}; window.MTW_OFFLINE = { built: ${JSON.stringify(built)} };`;
   if (/^https?:/.test(src)) throw new Error('Unexpected external script: ' + src);
   return read(src);
